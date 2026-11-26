@@ -224,7 +224,7 @@ function pie() {
     ? `<a href="#/">Inicio</a><a href="#/locales">Locales</a><a href="#/productos">Productos</a><a href="#/recetas">Recetas</a><a href="#/puntos">Puntos</a>`
     : `<a href="#elegir" data-ancla>Para vos / Tu marca</a><a href="#modulos" data-ancla>Qué encontrás</a><a href="#comunidad" data-ancla>Comunidad</a><button type="button" data-accion="ir-ingreso">Ingresar</button><button type="button" data-accion="ir-registro">Crear cuenta</button>`;
   return `<footer class="pie"><div class="contenedor">
-    <div class="pie-principal"><img class="logo-pie" src="${marca().logo}" alt="${marca().nombre}"><p class="lema">Comé seguro,<br>sin vueltas.</p></div>
+    <div class="pie-principal"><img class="logo-pie" src="${marca().logo}" alt="${marca().nombre}"><p class="lema">Comé seguro, <br> <span class="lema-title">sin vueltas.</span></p></div>
     <nav class="pie-nav" aria-label="Navegación del pie">${linksPie}</nav>
     <div class="datos-pie"><span>${marca().nombre} · Plataforma sin TACC</span><span>Proyecto final · Diseño y Programación Web · 2026</span><span>Abril Marsico y Candela Cusinier</span></div>
   </div></footer>`;
@@ -733,10 +733,10 @@ function pantallaLanding() {
             <h2>¿Tenés una marca<br>o local sin TACC?</h2>
             <p>Te ayudamos a llegar a las personas que ya te buscan, fidelizar a las que te prueban y crecer dentro de la comunidad celíaca.</p>
             <ul>
-              <li>Visibilidad frente a personas celíacas activas</li>
-              <li>Perfil propio con tus locales, productos y redes</li>
-              <li>Programa de fidelización con recompensas en tu caja</li>
-              <li>Contenido y campañas junto a la comunidad</li>
+              <li class="li-naranja">Visibilidad frente a personas celíacas activas</li>
+              <li class="li-naranja">Perfil propio con tus locales, productos y redes</li>
+              <li class="li-naranja">Programa de fidelización con recompensas en tu caja</li>
+              <li class="li-naranja">Contenido y campañas junto a la comunidad</li>
             </ul>
             <button class="btn btn-naranja" onclick="window.modalFormulario('brand')">Charlemos sobre tu marca</button>
             <p class="microcopy">Detalles del programa y suscripción se comparten por privado.</p>
@@ -872,28 +872,7 @@ function datosVistaMarca(perfil, marca) {
 function panelMarca(titulo, texto) {
   return `<div class="panel-marca"><img src="${marca().mono}" alt=""><div><h2>${titulo}</h2><p style="margin-top:16px">${texto}</p></div></div>`;
 }
-function pantallaAcceso() {
-  const paso = ui.onboarding;
-  if (paso === "registro" || paso === "ingreso") {
-    const registro = paso === "registro";
-    const e = ui.borrador.errores || {};
-    return `${barraPublica()}<main class="acceso" id="contenido">
-      ${panelMarca(registro ? "Tu alimentación, simplificada." : "Qué bueno verte de nuevo.", registro ? "Creá tu cuenta y recibí 50 puntos de bienvenida." : "Ingresá para seguir encontrando lo sin TACC.")}
-      <div class="formulario">
-        <button class="volver" data-accion="ir-bienvenida" style="margin:0">← Volver</button>
-        <h1>${registro ? "Creá tu cuenta" : "Ingresá"}</h1>
-        <form id="form-cuenta" novalidate>
-          ${registro ? `<div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="given-name" value="${escapar(ui.borrador.nombre || "")}">${e.nombre ? `<span class="error">${e.nombre}</span>` : ""}</div>` : ""}
-          <div class="campo"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" value="${escapar(ui.borrador.email || "")}">${e.email ? `<span class="error">${e.email}</span>` : ""}</div>
-          <div class="campo"><label for="clave">Contraseña</label><input id="clave" name="clave" type="password" autocomplete="${registro ? "new-password" : "current-password"}">${e.clave ? `<span class="error">${e.clave}</span>` : ""}</div>
-          ${e.general ? `<p class="error" role="alert">${escapar(e.general)}</p>` : ""}
-          <button class="btn btn-ancho" type="submit">${registro ? "Crear cuenta" : "Ingresar"}</button>
-        </form>
-        <p class="suave chico">${registro ? '¿Ya tenés cuenta? <a href="#" data-accion="ir-ingreso" style="color:var(--teal);font-weight:600">Ingresá</a>' : '¿No tenés cuenta? <a href="#" data-accion="ir-registro" style="color:var(--teal);font-weight:600">Creala gratis</a>'}</p>
-      </div>
-    </main>`;
-  }
-}
+
 
 /* =========================================================
    PANTALLAS CON SESIÓN
