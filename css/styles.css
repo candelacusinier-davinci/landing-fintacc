@@ -4,11 +4,11 @@
    bloques de color de la paleta y una navegación flotante tipo vidrio.
    ========================================================= */
 :root {
-  --teal: #0D9488;
+  --teal: #09645C;
   --teal-oscuro: #0B7C72;
-  --tinta: #0E2B27;          /* verde casi negro para bloques editoriales */
+  --tinta: #032622;
   --menta: #D5EFEA;
-  --naranja: #F08F20;
+  --naranja: #EC9C41;
   --naranja-claro: #FDE7CF;
   --naranja-texto: #8A4A05;
   --marron: #693D3D;
@@ -27,6 +27,8 @@
   --fuente-titulos: 'Poppins', system-ui, sans-serif;
   --fuente-texto: 'Inter', system-ui, sans-serif;
 }
+
+
 
 /* ---------- Modo oscuro (opcional: data-theme="dark" en <html>) ---------- */
 :root[data-theme="dark"] {
@@ -97,8 +99,8 @@ p { line-height: 1.55; }
 .btn-ancho { width: 100%; }
 .btn-tinta { background: var(--tinta); }
 .btn-tinta:hover { background: #000; }
-.btn-secundario{color:#fff; box-shadow:inset 0 0 0 2px #fff;}
-.btn-secundario:hover { background: var(--texto); color: var(--fondo); box-shadow:inset 0 0 0 2px var(--tinta);}
+.btn-secundario{color:#fff; background:var(--tinta); border: 2px solid var(--menta);}
+.btn-secundario:hover { background: var(--teal); color: var(--fondo); border: 2px solid var(--teal);}
 .btn-naranja { background: var(--naranja); color: #2B1A06; }
 .btn-naranja:hover { background: #DD7F14; }
 .btn-blanco { background: #fff; color: var(--tinta); }
@@ -179,7 +181,7 @@ p { line-height: 1.55; }
 
 /* ---------- Landing ---------- */
 .hero { position: relative; margin: 20px auto 0; max-width: 1320px; padding: 0 28px; }
-.hero-panel { position: relative; background: var(--teal); color: #fff; border-radius: 40px; padding: 72px 64px 64px; overflow: hidden; display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: end; }
+.hero-panel { position: relative; background: var(--tinta); color: var(--menta); border-radius: 40px; padding: 72px 64px 64px; overflow: hidden; display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: end; }
 .hero-panel::before { content: ""; position: absolute; right: -140px; top: -140px; width: 460px; height: 460px; border-radius: 50%; border: 70px solid rgba(255, 255, 255, .08); }
 .titular { font-family: var(--fuente-titulos); font-weight: 700; font-size: clamp(3.2rem, 1.6rem + 6vw, 7.4rem); line-height: .88; letter-spacing: -.05em; }
 .titular .linea-2 { color: var(--naranja); }
@@ -890,7 +892,8 @@ p { line-height: 1.55; }
 /* ---------- Pie con el logo real de la marca ---------- */
 .pie-principal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; }
 .logo-pie { width: min(380px, 70%); height: auto; filter: brightness(0) invert(1); }
-.pie .lema { font-family: var(--fuente-titulos); font-weight: 700; font-size: clamp(2rem, 1.2rem + 3vw, 4rem); line-height: .95; letter-spacing: -.04em; color: var(--teal); text-align: right; }
+.pie .lema { font-family: var(--fuente-titulos); font-weight: 700; font-size: clamp(2rem, 1.2rem + 3vw, 4rem); line-height: .95; letter-spacing: -.04em; color: var(--menta); text-align: right; }
+.lema-title { color: var(--naranja); }
 @media (max-width: 640px) {
   .pie .lema { text-align: left; }
   .tile .visual .ico { width: 48px; height: 48px; }
@@ -1231,10 +1234,11 @@ button.bloque:hover .flecha { transform: translate(2px, -2px); }
   border-radius: 50%;
   display: grid; place-items: center;
   font-size: .7rem; font-weight: 700;
-  background: var(--naranja);
+  background: var(--menta);
   color: #2B1A06;
   margin-top: 1px;
 }
+.segmento-card .li-naranja::before { background: var(--naranja); color: var(--texto); }
 .segmento-card.usuario { background: var(--teal); color: #fff; }
 .segmento-card.marca   { background: var(--tinta); color: #fff; }
 .segmento-card .btn    { margin-top: auto; align-self: flex-start; }
